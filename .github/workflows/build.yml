@@ -13,6 +13,9 @@ jobs:
         with:
           gradle-version: '8.13'
       - run: unzip MusicPlayer.zip
+              - run: unzip MusicPlayer.zip
+      - run: echo "org.gradle.jvmargs=-Xmx4g" >> MusicPlayer/gradle.properties
+      - run: gradle -p MusicPlayer assembleDebug
       - run: gradle -p MusicPlayer assembleDebug
       - uses: actions/upload-artifact@v4
         with:
